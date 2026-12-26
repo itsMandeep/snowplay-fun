@@ -43,6 +43,8 @@ export type Ball = Point & {
   placed: boolean;
   /** Size it is swelling to. */
   goal: number | undefined;
+  /** Packed snow it has gathered so far, as an area. Unknown for a ball that never gathered any. */
+  snow: number | undefined;
   /** Seconds since it was thrown, while it floats in the air. */
   thrown: number | undefined;
   /** Where a neighbour draws it to. */
@@ -93,6 +95,18 @@ export type Playground = ReturnType<typeof createPlayground>;
 const speed = (b: Ball) => Math.hypot(b.vx, b.vy);
 /** The size a ball has, or will have once it stops growing. */
 const size = (b: Ball) => Math.max(b.r, b.goal ?? 0);
+const { small, average, bigger } = p.sizes;
+const areaOf = (r: number) => Math.PI * r ** 2 * p.packing;
+/** No ball holds more snow than the biggest size. */
+const maxArea = areaOf(bigger.radius);
+/** The snow a ball holds, which decides its size. */
+const snowIn = (b: Ball) => b.snow ?? areaOf(size(b));
+/** The size for this much snow: it swells up to small, and then moves up one size at a time. */
+function sizeFor(area: number) {
+  const r = Math.sqrt(area / (Math.PI * p.packing));
+  if (r >= bigger.from) return bigger.radius;
+  return r >= average.from ? average.radius : Math.min(r, small.radius);
+}
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 const onStage = (x: number) => Math.abs(x) <= p.half;
 const ball = (x: number, y: number, r: number, seed: number): Ball => ({
@@ -100,6 +114,7 @@ const ball = (x: number, y: number, r: number, seed: number): Ball => ({
   nest: undefined,
   placed: false,
   goal: undefined,
+  snow: undefined,
   thrown: undefined,
   pull: undefined,
   px: x,
@@ -258,8 +273,7 @@ export function createPlayground(
     if (collecting) {
       const travel = distance(a, prev);
       const count = Math.ceil(travel / p.sampleSpacing);
-      let area = size(b) ** 2 * Math.PI * p.packing;
-      const limit = Math.PI * p.maxRadius ** 2 * p.packing;
+      let area = snowIn(b);
       for (let i = 1; i <= count; i++) {
         const x = prev.x + ((a.x - prev.x) * i) / count;
         const y = prev.y + ((a.y - prev.y) * i) / count;
@@ -273,21 +287,22 @@ export function createPlayground(
         const thin = field.surface(x) < -1 ? p.thinPerPixel : 0;
         const share = travel / count;
         area += Math.min(
-          limit - area,
+          Math.max(0, maxArea - area),
           Math.max(thin * share, Math.min(cleared, p.areaPerPixel * share)),
         );
         spray({ x, y: Math.min(y, field.surface(x)) }, cleared, Math.sign(prev.x - a.x));
       }
-      b.goal = Math.sqrt(area / (Math.PI * p.packing));
+      b.snow = area;
+      b.goal = Math.max(size(b), sizeFor(area));
     }
   }
   /** Snow melted from the lower snowbank: some of it flies up, and a scooping hand packs the rest. */
   function gather(at: Point, cleared: number, dx: number, dy: number) {
     spray(at, cleared, -Math.sign(dx));
     if (!held || !scooping) return;
-    const area = size(held) ** 2 * Math.PI * p.packing;
     const more = Math.min(cleared, p.areaPerPixel * Math.hypot(dx, dy));
-    held.goal = Math.min(p.maxRadius, Math.sqrt((area + more) / (Math.PI * p.packing)));
+    held.snow = Math.max(snowIn(held), Math.min(maxArea, snowIn(held) + more));
+    held.goal = Math.max(size(held), sizeFor(held.snow));
   }
   /** An open hand melts the snow it touches and rolls what it gathers along in front of it. */
   function sweep(from: Point, to: Point) {
@@ -309,9 +324,11 @@ export function createPlayground(
       rolled.area += Math.min(cleared, (p.areaPerPixel * travel) / count);
     }
     if (!rolled || !way) return;
-    const r = Math.min(p.maxRadius, Math.sqrt(rolled.area / (Math.PI * p.packing)));
+    const area = Math.min(maxArea, rolled.area);
+    const r = sizeFor(area);
     if (rolled.ball && loose.includes(rolled.ball)) {
       const b = rolled.ball;
+      b.snow = Math.max(snowIn(b), area);
       b.goal = Math.max(size(b), r);
       // It never gets pushed off the edge of the stage.
       const edge = p.half - b.r;
@@ -350,7 +367,7 @@ export function createPlayground(
   }
   /** Swell towards the snow a ball has gathered, and small ones to a normal size once let go. */
   function swell(b: Ball, dt: number) {
-    if (b !== held && b !== rolled?.ball && size(b) < p.normalRadius) b.goal = p.normalRadius;
+    if (b !== held && b !== rolled?.ball && size(b) < small.radius) b.goal = small.radius;
     if (b.goal === undefined) return;
     b.r += Math.max(0, b.goal - b.r) * (1 - Math.exp(-p.growPerS * dt));
     if (b.goal - b.r < 0.05) {
@@ -642,7 +659,7 @@ export function createPlayground(
     b.vy = vy;
     // Find its place for the size it is about to have.
     const now = b.r;
-    b.goal = Math.max(size(b), p.normalRadius);
+    b.goal = Math.max(size(b), small.radius);
     b.r = b.goal;
     const gentle = !cancel && Math.abs(vx) < p.hitSpeed && speed(b) < p.snapSpeed;
     const base = gentle ? target(b) : undefined;

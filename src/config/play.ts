@@ -13,7 +13,15 @@ export const play = {
   brush: 27,
   seedRadius: 8,
   minSweepPx: 6, // a shorter press is a click, not a ball
-  normalRadius: 14, // a smaller ball grows to this by itself once it is let go
+  /**
+   * Balls come in three sizes. `from` is the radius that the gathered snow alone would pack into.
+   * With too little snow, a ball is small: it swells to that by itself once it is let go.
+   */
+  sizes: {
+    small: { radius: 14, from: 0 },
+    average: { radius: 20, from: 16 },
+    bigger: { radius: 28, from: 21 },
+  },
   growPerS: 7, // how quickly a ball swells to the snow it has gathered
   areaPerPixel: 6.5, // packed snow gathered along each pixel of a sweep
   thinPerPixel: 2.5, // and from the last thin layer, which never runs out
@@ -41,7 +49,6 @@ export const play = {
   rollingResistance: 0.11,
   cushion: 0.14, // fraction of radius embedded in powder
   joinS: 0.19,
-  maxRadius: 32,
   packing: 1.55,
   growthPerS: 0.55,
   slope: 1.7,

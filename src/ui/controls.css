@@ -436,11 +436,15 @@
   color: inherit;
   font: inherit;
   font-size: 16px;
+  font-weight: 400;
+  /* macOS thickens light text on dark. This keeps the strokes thin. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   pointer-events: auto;
 }
 
 .wish-form textarea::placeholder {
-  color: #a3a3a0;
+  color: #8f8f8c;
 }
 
 .wish-form textarea:focus {
