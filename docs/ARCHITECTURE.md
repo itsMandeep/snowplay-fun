@@ -26,6 +26,17 @@
 - **Clean up.** Whatever creates listeners, textures or bodies also destroys them.
 - **Light loops.** Avoid creating objects per particle per frame.
 
+## Add a feature
+
+Follow how the bus is built:
+
+1. **Values:** its size, seats and speed are an entry in `rideSpecs` in `src/config/rides.ts`.
+2. **State:** `src/physics/playground.ts` builds it from a row of balls, or on request through `summon`. `src/creations/ride.ts` moves it.
+3. **Drawing:** `src/rendering/rides.ts` has one art maker for each ride kind.
+4. **Controls:** the **+** menu button is in `index.html` (`data-make`), and `choose` in `src/ui/deck.ts` handles it.
+5. **Tests:** simulation tests go in `tests/unit`, and the player's path in `tests/e2e`.
+6. **Docs:** add a row to [FEATURES](FEATURES.md).
+
 ## Development tools
 
 In `pnpm dev`, press the backquote key or add `?debug` to the address for the control panel. `?seed=1&steps=600` shows an exact, paused moment.
