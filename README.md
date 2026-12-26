@@ -2,6 +2,8 @@
 
 A calm snow playground for the browser. Sweep up snow, throw snowballs, build snowmen and send them off for a ride. No scores, no timers.
 
+**Play it: https://itsmandeep.github.io/snowplay-fun/**
+
 ![Snowmen on a snowy panel in Snowplay](public/social-card.jpg)
 
 ## What you can do
@@ -41,6 +43,8 @@ Git ignores this folder. Publish only music that you have the right to share.
 ```sh
 SITE_URL=https://your-domain.example pnpm build
 ```
+
+Every merge to `main` is checked, built and published to GitHub Pages by `.github/workflows/pages.yml`. In a fork, change `SITE_URL` there to your own address.
 
 `public/robots.txt` only works at the root of a domain.
 
