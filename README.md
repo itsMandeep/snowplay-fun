@@ -26,6 +26,14 @@ pnpm install
 pnpm dev
 ```
 
+## Build with an AI assistant
+
+The project setup for coding assistants is included. Fork and clone it, open the folder in your assistant, and say:
+
+> Take the context and let's start.
+
+It reads [AGENTS.md](AGENTS.md), installs what is missing and asks what you want to build.
+
 ## Songs
 
 Every `.mp3`, `.wav`, `.m4a` or `.ogg` file in `public/assets/songs/` joins the music button by itself.
