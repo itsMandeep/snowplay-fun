@@ -1,0 +1,26 @@
+# Dependencies and build
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+.pnpm-store/
+coverage/
+
+# Secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.log
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Browser test output
+test-results/
+playwright-report/
+blob-report/
+
+# Your own songs. Commit one only if its licence allows it: `git add -f`.
+public/assets/songs/

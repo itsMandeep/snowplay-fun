@@ -1,0 +1,549 @@
+.stage {
+  position: absolute;
+  top: 42.8%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(656px, calc(100% - 32px));
+  transform: translateX(-50%);
+  color: #ececea;
+  font:
+    400 15px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Inter',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  user-select: none;
+}
+
+.greeting {
+  position: absolute;
+  bottom: calc(100% + 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #f0efec;
+  font:
+    300 clamp(28px, 7vw, 40px) / 1.2 'New York Large',
+    'New York',
+    ui-serif,
+    'Iowan Old Style',
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  height: 102px;
+  border: 1px solid #353535;
+  border-radius: 14px;
+  background: #282828;
+}
+
+.panel > * {
+  position: absolute;
+}
+
+.hint {
+  top: calc(100% + 12px);
+  left: 15px;
+  right: 15px;
+  overflow: hidden;
+  color: #858583;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+
+.hint.away {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.scene-controls {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+}
+
+.snow-reset {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #cfcfcc;
+  font:
+    400 14px/1 -apple-system,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.snow-reset:hover {
+  background: #ffffff14;
+  color: #fff;
+}
+
+.snow-reset svg,
+.wheel svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.snow-reset:focus-visible {
+  outline: 2px solid #e47349;
+  outline-offset: -2px;
+}
+
+.wheel {
+  position: fixed;
+  top: calc(42.8% + 53px);
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+  animation: appear 0.35s ease-out;
+}
+
+.wheel:not([data-ride='sleigh']) :is([data-key='ArrowUp'], [data-key='ArrowDown']) {
+  display: none;
+}
+
+.wheel[hidden] {
+  display: none;
+}
+
+.wheel button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 44px;
+  border: 1px solid #4a4a4a;
+  border-radius: 12px;
+  background: #333;
+  color: #ececea;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.wheel button:hover {
+  background: #3d3d3d;
+}
+
+.wheel button:active {
+  background: #e47349;
+}
+
+.wheel button:focus-visible {
+  outline: 2px solid #e47349;
+  outline-offset: 2px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    animation: none;
+  }
+}
+
+.deck {
+  position: absolute;
+  top: 42.8%;
+  left: 50%;
+  width: min(656px, calc(100% - 32px));
+  height: 102px;
+  transform: translateX(-50%);
+  color: #ececea;
+  font:
+    400 15px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Inter',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+
+.deck button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.deck button:focus-visible {
+  outline: 2px solid #e47349;
+  outline-offset: 1px;
+}
+
+.deck .plus {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.deck .plus:hover,
+.deck .plus[aria-expanded='true'] {
+  background: #4d4d4d;
+}
+
+/* A larger area to touch than to see. */
+.deck .plus::after {
+  position: absolute;
+  inset: -8px;
+  content: '';
+}
+
+.deck .plus svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.3;
+}
+
+.deck .music:hover svg {
+  background: #4d4d4d;
+}
+
+.deck .music svg {
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 8px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+
+.deck .music path {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+
+.deck .music.playing path {
+  animation: sing 0.5s ease-in-out infinite alternate;
+}
+
+.deck .music.playing path:nth-child(even) {
+  animation-delay: -0.32s;
+}
+
+.deck .music.playing path:nth-child(3) {
+  animation-delay: -0.15s;
+}
+
+@keyframes sing {
+  from {
+    transform: scaleY(1.15);
+  }
+
+  to {
+    transform: scaleY(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck .music.playing path {
+    animation: none;
+  }
+}
+
+.menu {
+  position: absolute;
+  z-index: 1;
+  top: 99px;
+  left: 7px;
+  box-sizing: border-box;
+  width: 302px;
+  max-width: calc(100% - 14px);
+  max-height: calc(57vh - 112px);
+  padding: 5px;
+  overflow-y: auto;
+  border: 1px solid #3d3d3d;
+  border-radius: 14px;
+  background: #303030;
+  box-shadow: 0 8px 24px #0006;
+  animation: open 0.14s ease-out;
+  pointer-events: auto;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.menu button:hover,
+.menu button:focus {
+  outline: 0;
+  background: #4d4d4d;
+}
+
+.menu:hover button:focus:not(:hover) {
+  background: none;
+}
+
+.menu button:focus-visible {
+  outline: 1px solid #8a8a8a;
+  outline-offset: -1px;
+}
+
+.menu svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.3;
+}
+
+.menu .check {
+  visibility: hidden;
+  margin-left: auto;
+  color: #4a86e8;
+  stroke-width: 1.6;
+}
+
+.menu button[aria-checked='true'] .check {
+  visibility: visible;
+}
+
+.menu hr {
+  margin: 5px 10px;
+  border: 0;
+  border-top: 1px solid #474747;
+}
+
+@media (pointer: coarse) {
+  .menu button {
+    min-height: 44px;
+  }
+}
+
+.toast {
+  position: absolute;
+  top: 114px;
+  left: 50%;
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid #4a4a4a;
+  border-radius: 20px;
+  background: #303030;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  text-align: center;
+}
+
+.toast.shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+
+  .hint,
+  .toast {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .wheel {
+    gap: 5px;
+  }
+
+  .wheel button {
+    width: 42px;
+  }
+}
+
+.wish-form textarea {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  box-sizing: border-box;
+  width: calc(100% - 18px);
+  height: 47px;
+  padding: 3px 6px;
+  resize: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  pointer-events: auto;
+}
+
+.wish-form textarea::placeholder {
+  color: #a3a3a0;
+}
+
+.wish-form textarea:focus {
+  outline: 0;
+}
+
+.wish-actions {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.wish-actions:has(.wish-send[hidden]) .music {
+  order: 1;
+}
+
+.deck .wish-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+@media (pointer: fine) {
+  .wish-actions:has(.wish-send:enabled) {
+    right: 3px;
+  }
+
+  .deck .wish-actions:has(.wish-send:enabled) button {
+    width: 36px;
+  }
+}
+
+.deck .wish-actions button[hidden] {
+  display: none;
+}
+
+.wish-actions svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.deck .wish-mic {
+  color: #d5d4d1;
+}
+
+.deck .wish-mic:focus-visible {
+  outline: none;
+  color: #fff3d9;
+}
+
+.deck .wish-mic:hover {
+  color: #fff;
+}
+
+.deck .wish-mic[aria-pressed='true'] {
+  color: #ffa987;
+}
+
+.deck .wish-send svg {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #bb6847;
+  color: #fff;
+  stroke-width: 1.5;
+}
+
+.deck .wish-send:hover svg {
+  background: #cd7653;
+}
+
+.deck .wish-send:active svg {
+  background: #a55638;
+}
+
+.wish-voice-status {
+  position: absolute;
+  top: 108px;
+  left: 15px;
+  right: 15px;
+  margin: 0;
+  color: #e2d5c4;
+  font-size: 13px;
+}
+
+#app:has(.deck) .wheel {
+  top: calc(42.8% + 112px);
+}
+
+#app:has(.wheel:not([hidden])) :is(.wish-voice-status, .toast) {
+  top: 161px;
+}
+
+#app:has(.toast.shown, .wish-voice-status:not(:empty), .wheel:not([hidden])) .hint {
+  visibility: hidden;
+}
