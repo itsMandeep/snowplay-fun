@@ -4,7 +4,7 @@ A calm snow playground for the browser. Sweep up snow, throw snowballs, build sn
 
 **Play it: https://snowplayfun.pages.dev/**
 
-![Snowmen on a snowy panel in Snowplay](public/social-card.jpg)
+![Santa flies over the snow-capped word Snowplay, above five glowing snowmen](public/social-card.jpg)
 
 ## What you can do
 
@@ -38,7 +38,7 @@ Add only music that you have the right to share, and credit it below.
 
 ## Build and publish
 
-`pnpm build` writes a static site to `dist/`. Give it the public address so that link previews and search engines get full links:
+`pnpm build` writes a static site to `dist/`. On Cloudflare Pages it finds its own address. Elsewhere, give it the public address so that link previews and search engines get full links:
 
 ```sh
 SITE_URL=https://your-domain.example pnpm build
