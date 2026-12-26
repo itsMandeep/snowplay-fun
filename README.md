@@ -2,7 +2,7 @@
 
 A calm snow playground for the browser. Sweep up snow, throw snowballs, build snowmen and send them off for a ride. No scores, no timers.
 
-**Play it: https://itsmandeep.github.io/snowplay-fun/**
+**Play it: https://snowplayfun.pages.dev/**
 
 ![Snowmen on a snowy panel in Snowplay](public/social-card.jpg)
 
@@ -26,15 +26,15 @@ pnpm install
 pnpm dev
 ```
 
-## Add songs
+## Songs
 
-No music is included. Without it, the snowmen dance in silence. To add your own, create `public/assets/songs/` and put `.mp3`, `.wav`, `.m4a` or `.ogg` files in it.
+Every `.mp3`, `.wav`, `.m4a` or `.ogg` file in `public/assets/songs/` joins the music button by itself.
 
-- Songs play in file name order, for up to 15 seconds each.
+- A song plays for up to 15 seconds. `openers` in `src/audio/jukebox.ts` sets which songs come first; the others follow by file name.
 - A tempo in the name, such as `sleigh-ride-120bpm.mp3`, sets the beat of the dance.
 - A song with `santa` in its name plays to the end, and Santa flies over with gifts.
 
-Git ignores this folder. Publish only music that you have the right to share.
+Add only music that you have the right to share, and credit it below.
 
 ## Build and publish
 
@@ -44,7 +44,7 @@ Git ignores this folder. Publish only music that you have the right to share.
 SITE_URL=https://your-domain.example pnpm build
 ```
 
-Every merge to `main` is checked, built and published to GitHub Pages by `.github/workflows/pages.yml`. In a fork, change `SITE_URL` there to your own address.
+GitHub checks every pull request. Cloudflare Pages publishes `main` after each merge.
 
 `public/robots.txt` only works at the root of a domain.
 
@@ -52,6 +52,17 @@ Every merge to `main` is checked, built and published to GitHub Pages by `.githu
 
 See [CONTRIBUTING](CONTRIBUTING.md) and [ARCHITECTURE](docs/ARCHITECTURE.md). Built with [PixiJS](https://pixijs.com) and [Vite](https://vite.dev).
 
+## Music credits
+
+Thank you to the makers of these recordings. We shortened them, faded the end and adjusted the volume.
+
+| File                            | Song                                                                                                                  | Maker                                                      | Licence                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- |
+| `christmas_music_0.mp3`         | [Jingle Bells (Calm)](https://commons.wikimedia.org/wiki/File:Jingle_Bells_%28Calm%29_%28ISRC_USUAN1100188%29.mp3)    | Kevin MacLeod ([incompetech.com](https://incompetech.com)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `nice_song.mp3`                 | [We Wish You a Merry Christmas](https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-wewishyouamerryxmas.mp3) | Jason Shaw ([audionautix.com](https://audionautix.com))    | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `christmas_music_1.mp3`         | [Up on a Housetop](https://commons.wikimedia.org/wiki/File:Up_on_a_Housetop_%28ISRC_USUAN1100365%29.mp3)              | Kevin MacLeod ([incompetech.com](https://incompetech.com)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `jingle-bells-santa-120bpm.mp3` | [Jingle Bells](https://commons.wikimedia.org/wiki/File:Jingle_Bells_%28ISRC_USUAN1100187%29.mp3)                      | Kevin MacLeod ([incompetech.com](https://incompetech.com)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+
 ## Licence
 
-[MIT](LICENSE)
+The code is under the [MIT](LICENSE) licence. The songs are not: they keep the licences listed above.

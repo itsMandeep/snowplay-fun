@@ -127,9 +127,23 @@ test('the plus menu brings a bus that drives, and sends it away', async ({ page 
   await expect(page.getByRole('button', { name: 'Go right' })).toBeHidden();
 });
 
-// Songs are not part of the repository, so this must also work without any.
-test('the music button starts a dance and then offers a change', async ({ page }) => {
+test('one button plays a song, and then changes it', async ({ page }) => {
+  await page.addInitScript(() => {
+    const songs: string[] = [];
+    Object.assign(window, { songs });
+    const play = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'play')?.value as (
+      this: HTMLMediaElement,
+    ) => Promise<void>;
+    HTMLMediaElement.prototype.play = function () {
+      songs.push(this.src);
+      return play.call(this);
+    };
+  });
   await page.goto('/?snow=ready');
   await page.getByRole('button', { name: 'Play a song' }).click();
+  await page.getByRole('button', { name: 'Change song' }).click();
   await expect(page.getByRole('button', { name: 'Change song' })).toBeVisible();
+  const songs = await page.evaluate(() => (window as unknown as { songs: string[] }).songs);
+  expect(songs).toHaveLength(2);
+  expect(songs[0]).not.toBe(songs[1]);
 });

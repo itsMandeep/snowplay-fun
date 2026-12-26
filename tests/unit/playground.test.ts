@@ -44,7 +44,7 @@ function snowman(parts: number, x = 0) {
   return s;
 }
 
-it('clears a mound in one sweep, keeps the ball small and regrows slowly', () => {
+it('clears a mound in one sweep, limits the ball and regrows slowly', () => {
   const { g, tick } = scene(false);
   expect(-g.field.surface(180)).toBeGreaterThan(75);
   g.press({ x: 300, y: -20 }, 5, 0);
@@ -54,13 +54,32 @@ it('clears a mound in one sweep, keeps the ball small and regrows slowly', () =>
   expect(g.held?.r).toBeLessThan(12);
   tick(0.5);
   expect(g.held?.r).toBeGreaterThan(12);
-  expect(g.held?.r).toBeLessThan(25);
+  expect(g.held?.r).toBeLessThanOrEqual(play.sizes.bigger.radius);
   expect(g.bits.length).toBeGreaterThan(20);
   g.release();
   const low = -g.field.surface(180);
   tick(10);
   expect(-g.field.surface(180)).toBeGreaterThan(low + 3);
   expect(-g.field.surface(180)).toBeLessThan(low + 15);
+});
+
+it('makes a small, average or bigger ball from the snow it gathers, and never more', () => {
+  const { small, average, bigger } = play.sizes;
+  const sizeAfter = (length: number, rounds = 1) => {
+    const { g, tick } = scene(false);
+    g.press({ x: 300, y: -20 }, 5, 0);
+    for (let i = 0; i < rounds; i++) {
+      for (let x = 300; x >= 300 - length; x -= 5) g.move({ x, y: -8 }, 0);
+      for (let x = 300 - length; i < rounds - 1 && x <= 300; x += 5) g.move({ x, y: -8 }, 0);
+    }
+    g.release();
+    tick(2);
+    return [...g.loose].sort((a, b) => b.r - a.r)[0]?.r;
+  };
+  expect(sizeAfter(30)).toBe(small.radius);
+  expect(sizeAfter(200)).toBe(average.radius);
+  expect(sizeAfter(560)).toBe(bigger.radius);
+  expect(sizeAfter(560, 4)).toBe(bigger.radius);
 });
 
 it('gathers nothing without movement', () => {
@@ -596,7 +615,7 @@ it('floats a thrown ball, and lets go of the float once it lands', () => {
   expect(hard?.x).toBeLessThan(play.half * 1.5);
 });
 
-it('swells a small ball to a normal size once let go, and leaves a big one', () => {
+it('swells a tiny ball to the small size once let go, and leaves a big one', () => {
   const s = scene();
   for (const [x, r] of [
     [-100, 10],
@@ -607,9 +626,9 @@ it('swells a small ball to a normal size once let go, and leaves a big one', () 
     s.g.release();
   }
   const [small, big] = s.g.loose;
-  expect(small?.r).toBeLessThan(play.normalRadius);
+  expect(small?.r).toBeLessThan(play.sizes.small.radius);
   s.tick(1.5);
-  expect(small?.r).toBe(play.normalRadius);
+  expect(small?.r).toBe(play.sizes.small.radius);
   // The hand gathers a last trace of snow as it lifts off.
   expect(big?.r).toBeCloseTo(24, 0);
 });
@@ -676,7 +695,7 @@ it('makes a ball from a short sweep over the last thin snow, and leaves no heap'
   g.release();
   tick(1.5);
   expect(g.loose).toHaveLength(1);
-  expect(g.loose[0]?.r).toBe(play.normalRadius);
+  expect(g.loose[0]?.r).toBe(play.sizes.small.radius);
   // A click makes nothing, and the snow stays flat.
   g.press({ x: -200, y: -4 }, 5, 0);
   g.release();

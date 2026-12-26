@@ -21,6 +21,3 @@ CLAUDE.local.md
 test-results/
 playwright-report/
 blob-report/
-
-# Your own songs. Commit one only if its licence allows it: `git add -f`.
-public/assets/songs/

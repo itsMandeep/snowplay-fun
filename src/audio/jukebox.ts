@@ -2,13 +2,20 @@ import { dance } from '../config/rides';
 
 // Every file in the folder joins in by itself. A tempo in its name, such as `sleigh-ride-120bpm.mp3`,
 // sets the beat of the dance. Use only music that may be published.
-const songs = Object.values(
+const found = Object.values(
   import.meta.glob<string>('/public/assets/songs/*.{wav,mp3,m4a,ogg,WAV,MP3,M4A,OGG}', {
     eager: true,
     query: '?url',
     import: 'default',
   }),
 );
+/** These come first, in this order. The others follow by file name. */
+const openers = ['christmas_music_0', 'nice_song'];
+const rank = (url: string) => {
+  const at = openers.findIndex((name) => url.includes(name));
+  return at < 0 ? openers.length : at;
+};
+const songs = found.sort((a, b) => rank(a) - rank(b));
 /** The music and the dance last this long. A shorter song ends by itself. */
 const playS = 15;
 /** Santa comes with a song that has his name in its file name, and it plays to its end. */
@@ -18,7 +25,7 @@ const volume = 0.7;
 
 const tempoOf = (url: string) => Number(/(\d{2,3})\s*bpm/i.exec(decodeURI(url))?.[1] ?? dance.bpm);
 
-/** Plays one song at a time, in file name order. `onChange` receives the tempo, or 0 at the end. */
+/** Plays one song at a time, in the order above. `onChange` receives the tempo, or 0 at the end. */
 export function createJukebox(onChange: (bpm: number, santa: boolean) => void) {
   const listeners = new AbortController();
   let audio: HTMLAudioElement | undefined;

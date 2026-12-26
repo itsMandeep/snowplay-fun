@@ -21,4 +21,4 @@ Bug reports and small, focused pull requests are welcome. For a new feature, ope
 | `pnpm lint:fix` | Fix lint problems                     |
 | `pnpm format`   | Format all files                      |
 
-Code rules are in [ARCHITECTURE](docs/ARCHITECTURE.md). Add only pictures, sound and code that you have the right to share under the MIT licence. Songs are not accepted in the repository.
+Code rules are in [ARCHITECTURE](docs/ARCHITECTURE.md). Add only pictures and code that you have the right to share under the MIT licence. A song needs a licence that allows sharing, and a line in the README credits.
